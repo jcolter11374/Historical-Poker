@@ -32,6 +32,7 @@ import {
   latestTable,
   loadProgress,
   loadTables,
+  openingSlot,
   pickSlot,
   record,
   resetProgress,
@@ -69,12 +70,14 @@ type Screen =
   | { name: 'closing' };
 
 export function App() {
+  // Settle which save slot the game opens on before reading anything from it.
+  const [opened] = useState(() => openingSlot());
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [tables, setTables] = useState(() => loadTables());
   const won = new Set(Object.keys(progress.won));
   // With two or more players on this browser, ask who is playing before anything else.
   const [screen, setScreen] = useState<Screen>(() =>
-    slotSummaries().filter((s) => s.used).length > 1 ? { name: 'players' } : loadProgress().seenOpening ? { name: 'select' } : { name: 'opening' },
+    opened.ask ? { name: 'players' } : loadProgress().seenOpening ? { name: 'select' } : { name: 'opening' },
   );
   /** The name of the player in play, if they gave one (shown on the chapter select). */
   const [playerName, setPlayerName] = useState(() => namedPlayer());

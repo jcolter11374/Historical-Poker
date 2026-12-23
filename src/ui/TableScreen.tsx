@@ -10,7 +10,7 @@
  * shows session.snapshot() and calls session methods; `version` is bumped
  * after each call to re-render.
  */
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Action, LegalActions, SeatIndex } from '@rsdp/engine/core';
 import type { Character, DealerMarker } from '../chapters/types';
 import { BIG_POT, HUMAN, type SceneView, type Session, type Snapshot } from '../table/session';
@@ -225,7 +225,7 @@ export function TableScreen({
         <SeatPlate key={c.id} character={c} seat={i + 1} snap={snap} money={money} small={flop} marker={marker} dealFrom={from({ x: c.plate.x, y: c.plate.y + 40 })} betSide={betSide(c, flop, compact)} />
       ))}
 
-      {snap.hand && Object.entries(snap.tells).map(([seat, texts]) => <TellNote key={seat} character={rivals[Number(seat) - 1]} texts={texts} />)}
+      {snap.hand && <Tells tells={snap.tells} rivals={rivals} />}
 
       {hand && hand.boards.some((b) => b.length) && (
         <div className={`boards boards-${hand.boards.length}`}>
@@ -516,6 +516,47 @@ function DeckCase() {
       <rect x="2" y="4" width="42" height="9" rx="4" fill="#82502a" stroke="#2e1a0b" strokeWidth="2" />
       <rect x="19" y="10" width="8" height="6" rx="1" fill="#d9b25a" stroke="#6e5420" />
     </svg>
+  );
+}
+
+/**
+ * The tells showing now, one note beside each rival's head. Two neighbours'
+ * notes point at each other (the seat across writes to its right, the right
+ * seat to its left), so when both show at once the second is moved down to
+ * start under the first, instead of being written over it.
+ */
+function Tells({ tells, rivals }: { tells: Record<number, string[]>; rivals: Character[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = Object.entries(tells);
+  const key = JSON.stringify(shown);
+  const compact = useCompact();
+  useLayoutEffect(() => {
+    const notes = [...(ref.current?.querySelectorAll<HTMLElement>('.tell') ?? [])];
+    const stage = ref.current?.closest<HTMLElement>('.stage');
+    // How big a stage pixel is on the screen (the stage is scaled to fit the window).
+    const scale = stage ? stage.getBoundingClientRect().width / stage.offsetWidth || 1 : 1;
+    const placed: DOMRect[] = [];
+    for (const note of notes) {
+      note.style.translate = '';
+      let box = note.getBoundingClientRect();
+      let down = 0;
+      for (const other of placed) {
+        const apart = box.right <= other.left || box.left >= other.right || box.top + down >= other.bottom || box.bottom + down <= other.top;
+        if (!apart) down = other.bottom + 6 * scale - box.top;
+      }
+      if (down) {
+        note.style.translate = `0 ${down / scale}px`;
+        box = note.getBoundingClientRect();
+      }
+      placed.push(box);
+    }
+  }, [key, compact]);
+  return (
+    <div ref={ref}>
+      {shown.map(([seat, texts]) => (
+        <TellNote key={seat} character={rivals[Number(seat) - 1]} texts={texts} />
+      ))}
+    </div>
   );
 }
 

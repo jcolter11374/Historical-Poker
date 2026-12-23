@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { seeded } from '../src/bots/random';
 import { CHAPTERS, chapterById } from '../src/chapters';
 import type { Chapter } from '../src/chapters/types';
-import { clearSlot, clearTable, currentSlot, latestTable, loadProgress, loadTables, nameSlot, pickSlot, record, resetProgress, saveTable, setOption, SLOT_COUNT, slotSummaries, type Store } from '../src/progress/save';
+import { clearSlot, clearTable, currentSlot, latestTable, loadProgress, loadTables, nameSlot, openingSlot, pickSlot, record, resetProgress, saveTable, sawOpening, setOption, SLOT_COUNT, slotSummaries, type Store } from '../src/progress/save';
 import { HUMAN, Session, TABLE_SAVE_VERSION, type SavedTable } from '../src/table/session';
 
 function memory(): Store & { data: Map<string, string> } {
@@ -260,6 +260,24 @@ describe('save slots', () => {
     clearSlot(3, s);
     expect(slotSummaries(s).map((x) => [x.name, x.used])).toEqual([['P1', true], ['P2', true], ['Player 3', false]]);
     expect(currentSlot(s)).toBe(2);
+  });
+
+  it('opens on the one slot that holds a save, even if an empty slot was played last', () => {
+    const s = memory();
+    pickSlot(1, s);
+    record(loadProgress(s), CHAPTERS[0].chapter.id, 'won', s);
+    // A second player sat down, then cleared their slot (or never played): the browser is back to one player.
+    pickSlot(2, s);
+    expect(openingSlot(s)).toEqual({ slot: 1, ask: false });
+    expect(Object.keys(loadProgress(s).won)).toEqual([CHAPTERS[0].chapter.id]);
+    // Two players: ask who is playing, and keep the slot played last.
+    pickSlot(3, s);
+    sawOpening(loadProgress(s), s);
+    expect(openingSlot(s)).toEqual({ slot: 3, ask: true });
+    // Nobody has played: stay where we are.
+    const fresh = memory();
+    pickSlot(2, fresh);
+    expect(openingSlot(fresh)).toEqual({ slot: 2, ask: false });
   });
 
   it('broken slot data falls back to slot 1 with no names', () => {

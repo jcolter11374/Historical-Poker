@@ -570,7 +570,10 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stage-compact .my-purse::before { content: none; }
 /* Grows upward from just above the seat across, so a long split-pot line never covers the name plates. */
 .stage-compact .summary { scale: var(--boost); transform-origin: 0 100%; width: 640px; top: auto; bottom: 424px; }
-.stage-compact .summary-top { scale: calc(var(--boost) * 0.8); transform-origin: 0 0; width: 760px; top: 124px; bottom: auto; }
+/* The line at the top (the Boom's monitor) stays between the chapter's title on the left and the links on the right. */
+.stage-compact .summary-top { scale: calc(var(--boost) * 0.7); transform: none; transform-origin: 0 0; left: 450px; width: calc(700px / (var(--boost) * 0.7)); top: 124px; bottom: auto; }
+/* Flop games put the pot left of the board on small screens (potSpot), right where the left seat's dealer button would lie: lift the button beside the name. */
+.stage-compact .table-flop .buck-right { top: -4px; }
 .stage-compact .pot-amount { scale: calc(var(--boost) * 0.8); }
 /* The seat across is enlarged too, so its hand line needs the board a little lower. */
 .stage-compact .table-flop .boards { top: 640px; }
@@ -608,7 +611,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stage-compact .practice-name { font-size: 21px; }
 .stage-compact .practice-where { font-size: 17px; }
 .stage-compact .practice-at { display: none; }
-.stage-compact .select-foot { gap: 20px; }
+/* A long "Continue" title with Math Mode's stars is wider than the stage: the row wraps instead of running off both sides. */
+.stage-compact .select-foot { gap: 6px 20px; flex-wrap: wrap; justify-content: center; max-width: calc(1560px / (var(--boost) * 0.8)); }
 .stage-compact .select-foot .chip-wide { min-width: 0; padding: 16px 24px; }
 
 /* ---------------------------------------------------------------- the opening and the ending: paintings that wipe across */

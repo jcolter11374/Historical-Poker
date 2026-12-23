@@ -198,6 +198,17 @@ Two more, fixed the same day after John said "go ahead and fix and merge":
 - **Rules sheet:** on a long page the "Back to the table" button was at the end of the scroll. The sheet now has a foot that stays in view (`.sheet-foot`), on computers and phones.
 - **Phones, your hand's name:** the enlarged name reaches up over the bottom of your own cards, gold on pale card faces. The cards could not be lifted clear (about 40 stage pixels were needed; the board in flop games and the pot in the others sit right above them, and smaller cards would be too small to read), so the name now carries a dark halo and the whole hand sits a little lower. It is readable, but it still lies over the cards: a real fix needs the phone table laid out again.
 
+### Bug check, 2026-12-22
+John asked for another bug check. Same method as 2026-11-26 (the test suite; a random player through every chapter and practice game, saving and resuming after every hand; every chapter in a real browser at computer and phone size, measured for overlaps and things off the screen), plus the save slots, which were built after the last check. No crash, stuck hand, lost money, refused save or console error. Five faults, all fixed here, none of which change rules, story or art:
+
+- **One player could open the game to an empty save.** The game opened on the slot played last even when that slot was empty and another held the only save: after a second player cleared their slot, or sat down at a new seat and closed the game before playing. The first player then saw the opening pictures and "Begin the story", as if their progress were gone (it was not; "Change player" found it). `openingSlot()` now opens on the one slot that holds a save.
+- **Two tells written over each other.** The seat across writes its tell to its right, the right seat to its left, into the same space, so when both showed in one hand neither could be read. The second now starts under the first (`Tells` in TableScreen.tsx).
+- **Chapter select on a phone:** with a long "Continue" title and Math Mode's stars, the foot of the case was wider than the screen, cutting off "Continue" on the left and "Start over" on the right; asking "Start over" cut it off for everyone. The row wraps now.
+- **Phones, flop games:** the dealer button of the left seat lay on the pot's chips (the pot sits left of the board on small screens). It lies beside the name now.
+- **Phones, the Boom's online rounds:** the line saying who won ran into the chapter's title. It is narrower now and sits between the title and the links.
+
+Still open from last time: on phones your hand's name lies over the bottom of your cards (readable; needs the phone table laid out again).
+
 ## Save slots (2026-11-27)
 
 John asked whether the game had save slots; it kept one save per browser. He agreed to three, each with its own name and progress, so friends and family can share a device.

@@ -106,6 +106,19 @@ export function currentSlot(s: Store | null = store()): number {
   return playing;
 }
 
+/**
+ * Which slot the game opens on, and whether to ask "Who's playing?" first.
+ * Two or more slots in use: ask. Otherwise open on the slot played last,
+ * unless that one is empty and another holds a save (the last player cleared
+ * their slot, or sat down at a new seat and never played): then open on the
+ * save, so the one player this browser has is not shown an empty game.
+ */
+export function openingSlot(s: Store | null = store()): { slot: number; ask: boolean } {
+  const used = slotSummaries(s).filter((x) => x.used);
+  if (used.length === 1 && used[0].slot !== currentSlot(s)) pickSlot(used[0].slot, s);
+  return { slot: currentSlot(s), ask: used.length > 1 };
+}
+
 /** Plays as another slot from now on, and remembers it for the next visit. */
 export function pickSlot(n: number, s: Store | null = store()): void {
   if (!validSlot(n)) return;

@@ -260,7 +260,9 @@ export function TableScreen({
       {drawing && !snap.scene && (
         <div className={`summary draw-call${scene.lineAtTop ? ' summary-top' : ''}`} aria-live="polite">
           <span className="draw-call-title">{drawing.rounds > 1 ? `The draw, ${drawing.round} of ${drawing.rounds}` : 'The draw'}</span>
-          Pick the cards to throw away: {drawing.words}. Or stand pat and keep them all.
+          Pick the cards to throw away: {drawing.words}.
+          {/* Dropped where room is short (the Boom's monitor on a phone); the chip says it too. */}
+          <span className="draw-call-pat"> Or stand pat and keep them all.</span>
         </div>
       )}
 

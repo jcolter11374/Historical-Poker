@@ -571,8 +571,11 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stage-compact .my-purse::before { content: none; }
 /* Grows upward from just above the seat across, so a long split-pot line never covers the name plates. */
 .stage-compact .summary { scale: var(--boost); transform-origin: 0 100%; width: 640px; top: auto; bottom: 424px; }
-/* The line at the top (the Boom's monitor) stays between the chapter's title on the left and the links on the right. */
-.stage-compact .summary-top { scale: calc(var(--boost) * 0.7); transform: none; transform-origin: 0 0; left: 450px; width: calc(700px / (var(--boost) * 0.7)); top: 124px; bottom: auto; }
+/* The line at the top (the Boom's monitor) goes under the chapter's title and subtitle and above the avatars' tells, across the monitor's width, so a long line stays on two lines. */
+.stage-compact .summary-top { scale: calc(var(--boost) * 0.7); transform: none; transform-origin: 0 0; left: 340px; width: calc(920px / (var(--boost) * 0.7)); top: 150px; bottom: auto; }
+/* There the draw's announcement drops its last sentence (the Stand pat chip says it), so it stays on one line above the tells. */
+.stage-compact .summary-top .draw-call-pat { display: none; }
+.stage-compact .summary-top .draw-call-title { line-height: 1.05; }
 /* Flop games put the pot left of the board on small screens (potSpot), right where the left seat's dealer button would lie: lift the button beside the name. */
 .stage-compact .table-flop .buck-right { top: -4px; }
 .stage-compact .pot-amount { scale: calc(var(--boost) * 0.8); }

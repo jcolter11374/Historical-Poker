@@ -626,8 +626,9 @@ function PlayerHand({
       <div className="my-cards-wrap">
         <div className={`my-cards${folded ? ' my-cards-folded' : ''}${n > 5 ? ' my-cards-many' : ''}${selectable ? ' my-cards-draw' : ''}`}>
           {hand.myCards.map((c, i) => {
-            const lift = selected.includes(i) ? -48 : 0;
-            const style = { transform: `rotate(${(i - mid) * tilt}deg) translateY(${Math.abs(i - mid) * 8 + lift}px)` };
+            // A picked card rises by --lift (less on small screens: styles.css).
+            const lift = selected.includes(i) ? ' translateY(var(--lift, -48px))' : '';
+            const style = { transform: `rotate(${(i - mid) * tilt}deg) translateY(${Math.abs(i - mid) * 8}px)${lift}` };
             const card = <Card card={c.card} className={c.up ? 'card-up' : ''} style={style} />;
             const deal = { ...dealFrom, '--delay': `${Math.min(i, 4) * 0.1}s` } as CSSProperties;
             return selectable ? (

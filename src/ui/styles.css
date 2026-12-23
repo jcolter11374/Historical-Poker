@@ -561,11 +561,12 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stage-compact .raise-adjust button { min-width: 58px; height: 40px; }
 .stage-compact .draw-group { flex-direction: row; align-items: flex-end; }
 .stage-compact .draw-note { max-width: 210px; text-align: right; }
-.stage-compact .my-hand { scale: 0.82; transform-origin: 0 100%; left: 760px; top: auto; bottom: 6px; gap: 8px; }
-/* Your hand and your purse on two lines, so neither runs under the dialogue or the chips. */
-.stage-compact .my-line { scale: calc(var(--boost) * 1.1); transform-origin: 50% 100%; line-height: 1.2; }
-/* The enlarged name reaches up over the bottom of your cards (there is no room to lift them: the board and the pot are just above), so it carries a dark halo to stay readable on the pale card faces. */
-.stage-compact .my-hand-name { text-shadow: 0 0 3px #000, 0 0 5px #000, 0 0 8px #000, 0 0 12px #000, 0 1px 14px #000; }
+/* Your cards, then your hand's name and your purse on two lines below them (two, so neither runs under the dialogue or the chips).
+   The words are enlarged with font-size, not `scale`, so they take up their real room and push the cards up clear of them; --hand is the size the cards are drawn at. */
+.stage-compact .my-hand { --hand: 0.79; scale: var(--hand); transform-origin: 0 100%; left: 760px; top: auto; bottom: 2px; gap: 4px; }
+.stage-compact .my-line { font-size: calc(17px * var(--boost) * 1.1 * 0.82 / var(--hand)); line-height: 1.15; }
+/* A card picked for the draw rises less, to stay off the pot just above. */
+.stage-compact .my-cards { --lift: -26px; }
 .stage-compact .my-purse { display: block; }
 .stage-compact .my-purse::before { content: none; }
 /* Grows upward from just above the seat across, so a long split-pot line never covers the name plates. */
@@ -576,8 +577,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stage-compact .table-flop .buck-right { top: -4px; }
 .stage-compact .pot-amount { scale: calc(var(--boost) * 0.8); }
 /* The seat across is enlarged too, so its hand line needs the board a little lower. */
-.stage-compact .table-flop .boards { top: 640px; }
-.stage-compact .my-hand-low { scale: 0.74; }
+.stage-compact .table-flop .boards { top: 634px; scale: 0.88; transform-origin: 0 0; }
+.stage-compact .my-hand-low { --hand: 0.7; }
 .stage-compact .sheet { scale: var(--boost); min-height: 0; max-height: calc(860px / var(--boost)); width: calc(1500px / var(--boost)); padding: 26px 34px; }
 .stage-compact .sheet-columns { gap: 24px; }
 .stage-compact .sheet-foot { bottom: -26px; margin: 4px -34px -26px; padding: 22px 34px 16px; }

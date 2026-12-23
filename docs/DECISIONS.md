@@ -220,3 +220,8 @@ John asked whether the game had save slots; it kept one save per browser. He agr
 - **"Start over" clears the player in play only** and keeps the name; "Clear" on the "Who's playing?" screen empties a slot, name and all. Both ask first.
 - **The screen is the deck case again**, with three big cards in the style of the chapter cards (a player's card face up, an empty seat face down), not a list or a form: no new art, and no panels.
 - **Practice is still never saved**, in any slot.
+
+### Phones: your hand's name no longer lies over your cards (2026-12-23)
+Left open by both bug checks. The name and purse were enlarged with the CSS `scale` property, which takes up no room, so they grew up over the cards. They are now enlarged with `font-size`, so the two lines have their real height and the cards stand above them. The room came from several small places, not one: your cards are drawn a little smaller on phones (0.79 of full size, was 0.82; 0.7 in flop games, was 0.74), the lines are set a little tighter, the hand sits 4 pixels nearer the bottom edge, in flop games the board is drawn at 0.88 size and 6 pixels higher, and a card picked for the draw rises 26 pixels, not 48, to stay off the pot. Checked by playing all 14 chapters at 844 x 390 and the draw and stud chapters at 667 x 375 with every screen measured: no overlap between your cards and your lines, the pot, the board or the seat across's hand. Computers are unchanged.
+
+Seen on the way and left alone (not part of this): in the Boom's online rounds on phones, the line saying who won can touch a long subtitle beside the chapter's title, and the draw announcement can lie over N0rthStar's tell.

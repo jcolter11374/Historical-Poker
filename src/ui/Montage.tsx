@@ -50,7 +50,7 @@ export function Montage({ slides, finish, finishImage, onSkip, musicLink }: { sl
   const shown = done ? [slides[slides.length - 1]] : slides.slice(Math.max(0, at - 1), at + 1);
   const first = Math.max(0, at - 1);
   return (
-    <div className="montage" onClick={done ? undefined : next}>
+    <div className="montage" onClick={done ? undefined : next} data-pad={done ? undefined : 'go'}>
       {done && finishImage ? (
         <div className="montage-slide">
           <img className="layer" src={art(finishImage)} alt="" />
@@ -73,7 +73,7 @@ export function Montage({ slides, finish, finishImage, onSkip, musicLink }: { sl
               {slides.map((_, i) => (i === at ? '◆' : '◇')).join(' ')}
             </span>
             {musicLink}
-            <button type="button" className="text-link" onClick={onSkip}>
+            <button type="button" className="text-link" onClick={onSkip} data-pad="back">
               Skip
             </button>
           </div>

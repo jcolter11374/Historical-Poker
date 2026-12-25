@@ -17,6 +17,7 @@ Done:
 - [x] Chapter select (the deck case), jump-ahead with "the story so far", keepsakes, saved progress, "Start over".
 - [x] A chapter left part-way is saved after every hand and picked up from the case or its intro; each chapter keeps its own table (2026-11-21).
 - [x] Three save slots, each with a name and its own progress, so several people can share one device; "Who's playing?" screen (2026-11-27).
+- [x] Controller play: a handheld's or gamepad's sticks, D-pad and buttons, and the arrow keys, on every screen (2026-12-24). Tested with a simulated controller, not yet on John's handheld.
 - [x] Teacher hints (on by default, can be turned off), hand names, one-line showdown summaries, a rules card per game.
 - [x] Draw controls, stud up-cards and bring-in, two boards.
 - [x] Placeholder art drawn in code for every room and character.

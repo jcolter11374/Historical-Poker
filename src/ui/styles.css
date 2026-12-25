@@ -24,6 +24,10 @@ body { background: #0b0604; color: var(--text); font-family: var(--ui); }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 button:disabled { opacity: 0.4; cursor: default; }
+/* Playing with a controller or the arrow keys (gamepad.ts): the highlighted control wears a bright ring. */
+.pad-mode :focus { outline: 4px solid #ffe9a8; outline-offset: 5px; box-shadow: 0 0 0 9px rgba(0, 0, 0, 0.55), 0 0 26px 10px rgba(255, 220, 140, 0.55); }
+.pad-mode label.toggle:focus-within { outline: 3px solid #ffe9a8; outline-offset: 5px; border-radius: 4px; }
+.pad-mode label.toggle input:focus { outline: none; box-shadow: none; }
 
 /* ---------------------------------------------------------------- stage */
 

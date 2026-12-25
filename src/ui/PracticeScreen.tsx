@@ -76,7 +76,7 @@ export function PracticeScreen({
         ) : (
           <span className="practice-at">Pick a game.</span>
         )}
-        <button type="button" className="text-link" onClick={onBack}>
+        <button type="button" className="text-link" onClick={onBack} data-pad="back">
           Back to the chapters
         </button>
       </footer>

@@ -20,6 +20,7 @@ import { CHAPTERS, isUnlocked, nextChapter } from '../chapters';
 import type { Chapter } from '../chapters/types';
 import { latestTable, type Progress, type SavedTables } from '../progress/save';
 import { useFullscreen } from './fullscreen';
+import { swapChoose, usePad } from './gamepad';
 import { PoweredBy } from './PoweredBy';
 
 /** The painting behind the chapter cards: the open deck case, lined with red velvet (docs/ART.md). */
@@ -65,6 +66,7 @@ export function ChapterSelect({
   const latestChapter = latest ? CHAPTERS.find((e) => e.chapter.id === latest.chapterId)?.chapter : undefined;
   const [confirmReset, setConfirmReset] = useState(false);
   const fullscreen = useFullscreen();
+  const pad = usePad();
   const part = (n: 1 | 2) => CHAPTERS.filter((e) => e.chapter.part === n).map((e) => e.chapter);
   const card = (c: Chapter) => {
     const isWon = won.has(c.id);
@@ -155,6 +157,11 @@ export function ChapterSelect({
         {fullscreen.supported && (
           <button type="button" className="text-link" onClick={fullscreen.toggle} aria-pressed={fullscreen.on} title="Fill the whole screen, with no address bar">
             {fullscreen.on ? 'Leave full screen' : 'Full screen'}
+          </button>
+        )}
+        {pad.seen && (
+          <button type="button" className="text-link" onClick={swapChoose} title="If the wrong button chooses, swap the two">
+            Controller: swap the choose and back buttons
           </button>
         )}
         <button type="button" className="text-link" onClick={onOpening}>

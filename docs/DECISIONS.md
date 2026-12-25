@@ -224,3 +224,12 @@ John asked whether the game had save slots; it kept one save per browser. He agr
 ## A "Full screen" link (2026-12-24)
 
 John wanted the game full screen on an Android gaming handheld whose browser offers neither "Add to Home screen" nor "Install app", so the manifest's `display: fullscreen` never came into play. The chapter select now has a "Full screen" link that uses the browser's Fullscreen API. Choices: one link, on the chapter select only (the table's corner already holds six links, and full screen carries over to every screen); hidden where the browser can't do it; it also asks the device to hold the screen sideways, which matches "Phones play sideways". It can't be made automatic or remembered: browsers only start full screen from a press and end it on a reload.
+
+## Controller play (2026-12-24)
+
+John plays on a Retroid Pocket 5 and asked for its controls to work. Choices:
+
+- **Move the focus, don't map buttons to actions.** The D-pad moves a ring between the controls already on screen and one button presses the ringed one. Every screen, and every button added later, works with no extra code, and nothing new is drawn on the painting (no button legend, no panels). Only a few shortcuts sit on top: back, rules, hint, bet size.
+- **No "Fold" or "Leave" on a button.** The ring never starts on Fold, and the back button does nothing at the table, so a slip costs nothing.
+- **Choose and back can be swapped.** Browsers number face buttons by place (bottom, right) but handhelds with Nintendo-style labels differ on what they report; rather than guess, one link on the chapter select swaps them. It appears only after a controller is used, so nobody else sees it.
+- **Not tested on the handheld itself**, only with a simulated controller in a desktop browser. Sound and full screen can't be started by a controller press (a browser rule), so they need one tap.

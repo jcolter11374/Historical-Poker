@@ -151,6 +151,24 @@ Ideas not built yet are in [ROADMAP.md](ROADMAP.md).
 - **Story screens start at the top:** the intro and ending scroll on a phone; they open at the first line, not at the button. On a computer they never scroll: a long one is drawn a little smaller so all of it, button included, fits the screen.
 - **Full screen:** added to the home screen, the game opens full screen and sideways (`public/manifest.webmanifest`). Where a browser has no "Add to Home screen" (John's Android gaming handheld), the **"Full screen" link** under the chapter cards does the same from inside the game: the address bar and tabs go away, and a phone's screen is held sideways where the device allows. "Leave full screen", Esc or the device's back gesture ends it. Browsers end full screen on a reload, so it is pressed once per visit. The link is not shown where the browser can't do it (an iPhone). It sits only on the chapter select, to keep the table's corner uncluttered; full screen carries on into the table, the story screens and practice (`src/ui/fullscreen.ts`).
 
+### Controllers
+
+The game can be played with a controller: a gaming handheld's own sticks and buttons (John plays on a Retroid Pocket 5, in its browser), a gamepad plugged into a computer, or a keyboard's arrow keys. Touch and mouse work as before, and the two can be mixed.
+
+| Control | What it does |
+| --- | --- |
+| D-pad or left stick | Moves a bright ring from one control to the nearest one that way |
+| Choose (a main face button) | Presses the ringed control; moves the opening pictures on |
+| Back (the other main face button) | Closes the rules, skips the opening, goes back from a chapter's first page or from practice |
+| The other two face buttons | Open the rules; ask for a hint |
+| L1 and R1 | Bet size down and up |
+| Right stick | Scrolls a long story page or the rules |
+
+- When it is your turn the ring starts on Check or Call (or on Continue, Next hand), never on Fold, so pressing through a hand can't throw it away.
+- Handhelds disagree about which face button is "A", so the chapter select shows the link "Controller: swap the choose and back buttons" once a controller has been used. The choice is kept for the device.
+- Back does nothing at the table itself: leaving is the "Leave the table" link, so one slip can't end a sitting.
+- A browser doesn't count a controller press as a real press, so sound and "Full screen" still need one tap (or key) to start.
+
 ## Practice
 
 The outline's Free Play, built for John's friends to learn any RSDP Live game risk-free (`src/practice/index.ts`, `src/ui/PracticeScreen.tsx`).

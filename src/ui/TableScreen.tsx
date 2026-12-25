@@ -201,11 +201,11 @@ export function TableScreen({
       </header>
       <PoweredBy />
       <nav className="corner-links">
-        <button type="button" onClick={() => setRulesOpen(true)}>
+        <button type="button" onClick={() => setRulesOpen(true)} data-pad="rules">
           {chapter.rulesObject}
         </button>
         {hints && session.toAct === HUMAN && (
-          <button type="button" onClick={() => setHint(session.hint())}>
+          <button type="button" onClick={() => setHint(session.hint())} data-pad="hint">
             Ask for a hint
           </button>
         )}
@@ -691,10 +691,10 @@ function ChipControls({ legal, pot, unit, money, onAct, potLimit, myBet }: { leg
         <div className="raise-group">
           {!fixed && (
             <div className="raise-adjust">
-              <button type="button" aria-label="Less" onClick={() => setTo(clamp(to - unit))} disabled={to <= legal.minTo}>
+              <button type="button" aria-label="Less" data-pad="less" onClick={() => setTo(clamp(to - unit))} disabled={to <= legal.minTo}>
                 −
               </button>
-              <button type="button" aria-label="More" onClick={() => setTo(clamp(to + unit))} disabled={to >= legal.maxTo}>
+              <button type="button" aria-label="More" data-pad="more" onClick={() => setTo(clamp(to + unit))} disabled={to >= legal.maxTo}>
                 +
               </button>
               <button type="button" onClick={() => setTo(legal.maxTo)} disabled={to >= legal.maxTo}>

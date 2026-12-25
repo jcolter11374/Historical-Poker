@@ -53,6 +53,7 @@ import { PracticeScreen } from './PracticeScreen';
 import { PoweredBy } from './PoweredBy';
 import { Face, SceneBack } from './Scene';
 import { focusOnMount, Stage, useCompact } from './Stage';
+import { startPad } from './gamepad';
 import { playMusic, setMusicOn, setSoundOn, unlock } from './sound';
 import { TableScreen } from './TableScreen';
 
@@ -90,6 +91,8 @@ export function App() {
       window.removeEventListener('keydown', unlock);
     };
   }, []);
+  // A controller's sticks and buttons, and the arrow keys, move between the controls on any screen.
+  useEffect(() => startPad(), []);
   useEffect(() => setSoundOn(progress.sound), [progress.sound]);
   useEffect(() => setMusicOn(progress.music), [progress.music]);
   // The table picks its own music (a stage can change it); story screens play the chapter's.
@@ -371,7 +374,7 @@ function IntroScreen({
               Start the chapter over
             </button>
           )}
-          <button type="button" className="text-link" onClick={onBack}>
+          <button type="button" className="text-link" onClick={onBack} data-pad="back">
             All chapters
           </button>
           {musicLink}

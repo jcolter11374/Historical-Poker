@@ -123,7 +123,7 @@ export function RulesPanel({
         )}
 
         <div className="sheet-foot">
-          <button type="button" className="sheet-close" onClick={onClose}>
+          <button type="button" className="sheet-close" onClick={onClose} data-pad="back">
             Back to the table
           </button>
         </div>

@@ -8,7 +8,9 @@
  * chapter that goes back in time is marked as a tale told in the story
  * (Chapter.toldBy), because the story opens in 1836, not 1543.
  *
- * "Change player" leads to the save slots (PlayersScreen.tsx).
+ * "Change player" leads to the save slots (PlayersScreen.tsx). "Full screen"
+ * (fullscreen.ts) hides the browser's bars, and is shown only where the
+ * browser can do it.
  *
  * "Continue" sits you back down at the table you left most recently, or
  * opens the next chapter of the story.
@@ -17,6 +19,7 @@ import { useState } from 'react';
 import { CHAPTERS, isUnlocked, nextChapter } from '../chapters';
 import type { Chapter } from '../chapters/types';
 import { latestTable, type Progress, type SavedTables } from '../progress/save';
+import { useFullscreen } from './fullscreen';
 import { PoweredBy } from './PoweredBy';
 
 /** The painting behind the chapter cards: the open deck case, lined with red velvet (docs/ART.md). */
@@ -61,6 +64,7 @@ export function ChapterSelect({
   const latest = latestTable(tables);
   const latestChapter = latest ? CHAPTERS.find((e) => e.chapter.id === latest.chapterId)?.chapter : undefined;
   const [confirmReset, setConfirmReset] = useState(false);
+  const fullscreen = useFullscreen();
   const part = (n: 1 | 2) => CHAPTERS.filter((e) => e.chapter.part === n).map((e) => e.chapter);
   const card = (c: Chapter) => {
     const isWon = won.has(c.id);
@@ -148,6 +152,11 @@ export function ChapterSelect({
         <button type="button" className="text-link" onClick={onPlayers} title="Three players can each keep their own save on this device">
           {playerName ? `Playing as ${playerName} · Change player` : 'Change player'}
         </button>
+        {fullscreen.supported && (
+          <button type="button" className="text-link" onClick={fullscreen.toggle} aria-pressed={fullscreen.on} title="Fill the whole screen, with no address bar">
+            {fullscreen.on ? 'Leave full screen' : 'Full screen'}
+          </button>
+        )}
         <button type="button" className="text-link" onClick={onOpening}>
           Watch the opening
         </button>

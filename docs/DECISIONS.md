@@ -220,3 +220,7 @@ John asked whether the game had save slots; it kept one save per browser. He agr
 - **"Start over" clears the player in play only** and keeps the name; "Clear" on the "Who's playing?" screen empties a slot, name and all. Both ask first.
 - **The screen is the deck case again**, with three big cards in the style of the chapter cards (a player's card face up, an empty seat face down), not a list or a form: no new art, and no panels.
 - **Practice is still never saved**, in any slot.
+
+## A "Full screen" link (2026-12-24)
+
+John wanted the game full screen on an Android gaming handheld whose browser offers neither "Add to Home screen" nor "Install app", so the manifest's `display: fullscreen` never came into play. The chapter select now has a "Full screen" link that uses the browser's Fullscreen API. Choices: one link, on the chapter select only (the table's corner already holds six links, and full screen carries over to every screen); hidden where the browser can't do it; it also asks the device to hold the screen sideways, which matches "Phones play sideways". It can't be made automatic or remembered: browsers only start full screen from a press and end it on a reload.

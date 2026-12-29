@@ -118,6 +118,7 @@ The Session keeps a queue of scene lines (`SceneLine`: who speaks and what). Whi
 - `tools/bot-lab.ts` (`npx vite-node tools/bot-lab.ts [chapter-id] [hands]`): plays chapters with the stand-ins and prints each rival's play, aggression, folds and bluffs, and how each stand-in did. Use it when tuning a personality (GAME_DESIGN.md, "Is it too easy?").
 - `tools/prepare-art.py`, `tools/greenscreen-cutout.py`: preparing art ([ART.md](ART.md)).
 - `tools/music/compose.py` and `tools/music/pieces.py`: the chapters' music, written as code and rendered to MP3 loops ([MUSIC.md](MUSIC.md)).
+- `tools/trailer/`: the game's trailer, a small Remotion project of its own with its own `package.json` ([TRAILER.md](TRAILER.md)). Not part of the site build; the root `tsconfig.json` leaves it out.
 - `npm run test:engine` runs the engine's own tests.
 
 Random numbers: dealing uses the engine's `cryptoRng` in the game. Bots use a seeded generator (`src/bots/random.ts`) and deal a fixed number of finishes per decision (`thinking()` in `personality.ts`), and tests pass a seeded deal so failures can be replayed.

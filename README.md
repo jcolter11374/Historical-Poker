@@ -30,6 +30,7 @@ For looking things up:
 | Understand or update the copied RSDP engine | [docs/ENGINE.md](docs/ENGINE.md) |
 | Understand how the rivals think, or update the copied RSDP bots | [docs/BOTS.md](docs/BOTS.md) |
 | Change a chapter's music | [docs/MUSIC.md](docs/MUSIC.md) |
+| Change or re-render the trailer | [docs/TRAILER.md](docs/TRAILER.md) |
 | See the software, fonts and art this uses | [docs/CREDITS.md](docs/CREDITS.md) |
 | Know the rules AI coding sessions follow | [CLAUDE.md](CLAUDE.md) |
 

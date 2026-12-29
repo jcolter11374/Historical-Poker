@@ -233,3 +233,13 @@ John plays on a Retroid Pocket 5 and asked for its controls to work. Choices:
 - **No "Fold" or "Leave" on a button.** The ring never starts on Fold, and the back button does nothing at the table, so a slip costs nothing.
 - **Choose and back can be swapped.** Browsers number face buttons by place (bottom, right) but handhelds with Nintendo-style labels differ on what they report; rather than guess, one link on the chapter select swaps them. It appears only after a controller is used, so nobody else sees it.
 - **Not tested on the handheld itself**, only with a simulated controller in a desktop browser. Sound and full screen can't be started by a controller press (a browser rule), so they need one tap.
+
+## The trailer (2026-12-29)
+
+John asked for a trailer, made with Remotion (the tool from his other project). Choices in the first cut, all open to his notes:
+
+- **Only what the game already has.** The paintings, the Macau tune, the game's own card and chip sounds and its two fonts. No new art.
+- **Real play, not staged.** The four play clips are recorded from the running game with fair deals and the real bots ([TRAILER.md](TRAILER.md)).
+- **It stops at Macau.** No wedding, no name for the 2005 stranger: the same rule as the opening montage.
+- **Timed in beats.** Every cut and sound effect is placed on a beat of the music by one sum, the video is rendered in one piece, and a script measures the result. The trailer for John's other project had sound effects out of step with the picture; this is the guard against that.
+- **Captions are new words**, shortened from the opening montage's approved captions, plus four lines about play ("Play the real games of every age", "By the rules of the year you are in", "Against rivals with tells to read", "With hints that teach you as you go") and "Fourteen chapters. Five hundred years of poker." The closing line is the approved tagline.

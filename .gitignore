@@ -7,3 +7,7 @@ coverage/
 # MIDI files written by tools/music/compose.py --mid
 tools/music/*.mid
 __pycache__/
+
+# The trailer (docs/TRAILER.md): rendered videos and stills
+tools/trailer/out/
+tools/trailer/public/music.wav
